@@ -1,0 +1,302 @@
+<html lang="zh" class="ios iphone mobile portrait" data-dpr="1" style="font-size: 41.4px; overflow-y: scroll;">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no,user-scalable=no">
+		<link rel="icon" href="/favicon.ico">
+		<title>快连VPN - 支付</title>
+		<style>
+			.loading {
+				position: fixed;
+				left: 38%;
+				top: 44%;
+				animation: loading 2s infinite;
+			}
+			
+			@keyframes loading {
+				0% {
+					transform: rotate(0deg);
+				}
+				100% {
+					transform: rotate(360deg);
+				}
+			}
+			
+			.triangle {
+				width: 0;
+				height: 0;
+				border-top: 1.20773rem solid #acbbc1;
+				border-right: 1.20773rem solid transparent;
+				position: absolute;
+				margin-top: -2px;
+				margin-left: -2px;
+			}
+			
+			.sel {
+				background: url('imgs/sel.png') no-repeat;
+				background-size:100% 100%;
+				height: 64px;
+				width: 90%;
+				margin-left: 5%;
+				display: flex;
+				align-items: center;
+				margin-top: 10px;
+				position: relative;
+			}
+			
+			.nosel {
+				background: url('imgs/nosel.png') no-repeat;
+				background-size:100% 100%;
+				height: 64px;
+				width: 90%;
+				margin-left: 5%;
+				display: flex;
+				align-items: center;
+				margin-top: 10px;
+				position: relative;
+			}
+			
+			.selalipay {
+				display: flex;
+				width: 100px;
+				height: 30px;
+				background-color: #f7ffff;
+				border-radius: 5px;
+				justify-content: center;
+				align-items: center;
+				margin-left: 10px;
+				border: 1px #1977FF solid
+			}
+			.noselalipay {
+				display: flex;
+				width: 100px;
+				height: 30px;
+				background-color: #ffffff;
+				border-radius: 5px;
+				justify-content: center;
+				align-items: center;
+				margin-left: 10px;
+				border: 1px #bcbcbc solid
+			}
+			.selwx {
+				display: flex;
+				width: 100px;
+				height: 30px;
+				background-color: #f7ffff;
+				border-radius: 5px;
+				justify-content: center;
+				align-items: center;
+				margin-left: 10px;
+				border: 1px #1977FF solid
+			}
+			.noselwx {
+				display: flex;
+				width: 100px;
+				height: 30px;
+				background-color: #ffffff;
+				border-radius: 5px;
+				justify-content: center;
+				align-items: center;
+				margin-left: 10px;
+				border: 1px #bcbcbc solid
+			}
+			
+		</style>
+	</head>
+	<body style="margin: 0;background-color: #FFFFFF;">
+
+		<div id="app">
+			
+			<div style="background: url('imgs/bg.png') no-repeat;background-size:100% 100%;height: auto;">
+				<div style="text-align: center;padding-top: 20px;"><img src="imgs/b1.png" style="width: 50%;"/></div>
+				<div style="color: white;font-weight: bold;font-size: 18px;text-align: center;margin-top: 10px;padding-bottom: 20px;">开通VIP会员，享高速路线特权！</div>
+			</div>
+			
+			<div style="margin-top: 10px;">
+				<div  @click="switchPackage(index)" v-for="(item,index) in packageList" :style="item.selected==1?'display: flex;width: 90%;margin-left: 5%;height: 54px;background-color: #ecedee;border-radius: 10px;align-items: center;margin-top: 10px;border: 1px solid #3F74FA;':'display: flex;width: 90%;margin-left: 5%;height: 54px;background-color: #ecedee;border-radius: 10px;align-items: center;margin-top: 10px;'">
+					
+					<div style="margin-left: 20px;flex: 1;">
+						<img v-if="item.pid==37" src="imgs/b2.png" style="width: 48px;"/>
+						<img v-if="item.pid==38" src="imgs/b3.png" style="width: 48px;"/>
+						<img v-if="item.pid==39" src="imgs/b4.png" style="width: 48px;"/>
+						<img v-if="item.pid==40" src="imgs/b5.png" style="width: 48px;"/>
+					</div>
+					
+					<div :style="item.selected==1?'margin-left: 15px;flex: 4;color: #6151DE;':'margin-left: 15px;flex: 4;'">
+						<div style="font-size: 15px;font-weight: bold;">{{item.name}}</div>
+						<div style="font-size: 13px;margin-top: 3px;">{{item.remark}}</div>
+					</div>
+					
+					<div :style="item.selected==1?'font-size: 16px;flex: 4;color: #6151DE;text-align: right;margin-right: 20px;flex: 1;font-weight: bold;':'font-size: 16px;flex: 4;color: #3a3a3a;text-align: right;margin-right: 20px;flex: 1;font-weight: bold;'">
+						¥{{item.priceDesc}}
+					</div>
+					<div style="flex: 1;"><img v-if="item.selected==1" src="imgs/gou.png" style="width: 22px;"/></div>
+				</div>
+			</div>
+			
+			<div style="display: flex;align-items: center;margin-left: 5%;margin-top: 5px;">
+				<div style="font-size: 18px;color: black;">支付方式:</div>
+				<div style="display: flex;margin-top: 5px;">
+					<div :class="curPay==1?'selalipay':'noselalipay'" @click="switchPay(1)">
+						<img src="imgs/alipay-icon.svg" style="width: 25px;height: 25px;"/>
+						<div style="color: #1977FF;font-size: 15px;margin-left: 5px;font-weight: bold;">支付宝</div>
+					</div>
+					<!-- <div :class="curPay==2?'selwx':'noselwx'" @click="switchPay(2)">
+						<img src="imgs/wxpay.png" style="width: 25px;height: 25px;"/>
+						<div style="color: green;font-size: 15px;margin-left: 5px;font-weight: bold;">微信</div>
+					</div> -->
+				</div>
+			</div>
+			
+			<div style="background: url('imgs/pay.png') no-repeat;background-size:100% 100%;height: 50px;width: 90%;margin-left: 5%;display: flex;
+			align-items: center;justify-content: center;color: white;font-size: 20px;margin-top: 10px;" @click="pay()">立即开通</div>
+			
+			
+			
+			<div style="height: 20px;"></div>
+			
+			<div v-if="isLoading" class="loading"><img src="imgs/loading.png"/></div>
+			
+			<form :action="GoodPayUrl" method="post" id="goodPay" style="display: none;">
+				<input name="pid" id="goodPay-pid"/>
+				<input name="type" id="goodPay-type"/>
+				<input name="out_trade_no"  id="goodPay-out_trade_no"/>
+				<input name="notify_url" id="goodPay-notify_url"/>
+				<input name="return_url"  id="goodPay-return_url"/>
+				<input name="name" id="goodPay-name"/>
+				<input name="money"  id="goodPay-money"/>
+				
+				<input name="sign" id="goodPay-sign"/>
+				<input name="sign_type" id="goodPay-sign_type"/>
+			</form>
+		</div>
+
+		<script src="js/config.js"></script>
+		<script src="js/jquery.js"></script>
+		<script src="js/vue.js"></script>
+		<script src="js/axios.js"></script>
+		<script src="js/alert.js"></script>
+		<script type="text/javascript">
+			new Vue({
+				el: '#app',
+				data: {
+					curPid: 38,
+					curPay: 1,
+					packageList: [
+						{
+							pid: 37,
+							name: "365天卡",
+							selected: 0,
+							priceDesc: "368",
+							remark: "年度会员¥1.0/天",
+							corner: ""
+						},
+						{
+							pid: 38,
+							name: "90天卡",
+							selected: 0,
+							priceDesc: "118",
+							remark: "季度会员¥1.3/天",
+							corner: ""
+						},
+						{
+							pid: 39,
+							name: "30天卡",
+							selected: 1,
+							priceDesc: "42",
+							remark: "月度会员¥1.4/天",
+							corner: ""
+						},
+						{
+							pid: 40,
+							name: "7天卡",
+							selected: 0,
+							priceDesc: "21",
+							remark: "体验会员¥3/天",
+							corner: ""
+						},
+					],
+					isLoading: false,
+					zfb_pay_1: "good",
+					zfb_pay_2: "OFF",
+					GoodPayUrl: "",
+					xkToken: localStorage.getItem("xk-token")
+				},
+				created: function() {
+					serverIp = "https://api.edtlg.cn"
+					this.init();
+				},
+				mounted: function() {
+				},
+				methods: {
+					init: function() {
+						var that = this
+						axios({
+							method: 'get',
+							url: serverIp + '/vpn/pkg/index',
+							headers: {
+								'xk-token': this.xkToken,
+							}
+						}).then(function(response) {
+							var data = response.data;
+							if (data.code != 200) {
+								alert("当前会话信息已过期,请重新从APP内打开支付")
+								return
+							}
+							var result = data.result
+							that.GoodPayUrl = result.good_pay_url
+						})
+					},
+					switchPay: function(id) {
+						this.curPay = id
+					},
+					switchPackage: function(index) {
+						for (var item of this.packageList) {
+							item.selected = 0
+						}
+						this.packageList[index].selected = 1
+						this.curPid = this.packageList[index].pid
+					},
+					pay: function() {
+						this.goodPay()
+					},
+					goodPay: function() {
+						this.isLoading = true
+						var that = this
+						var data = new FormData();
+						data.append('pkg_id', this.curPid);
+						data.append('pay_type', this.curPay);
+						axios({
+								method: 'post',
+								url: serverIp + '/vpn/pay_good',
+								headers: {
+									'xk-token': this.xkToken,
+								},
+								data: data
+							})
+							.then(function(response) {
+								that.isLoading = false
+								var data = response.data;
+								if (data.code != 200) {
+									alert(data.remark)
+									return
+								}
+								var goodPay = data.result
+								$("#goodPay-pid").val(goodPay.pid)
+								$("#goodPay-type").val(goodPay.type)
+								$("#goodPay-out_trade_no").val(goodPay.out_trade_no)
+								$("#goodPay-notify_url").val(goodPay.notify_url)
+								$("#goodPay-return_url").val(goodPay.return_url)
+								$("#goodPay-name").val(goodPay.name)
+								$("#goodPay-money").val(goodPay.money)
+								$("#goodPay-sign").val(goodPay.sign)
+								$("#goodPay-sign_type").val(goodPay.sign_type)
+								
+								localStorage.setItem("xk_order_no",goodPay.out_trade_no)
+								$("#goodPay").submit()
+							})
+					},
+				}
+			})
+		</script>
+	</body>
+</html>
